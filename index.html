@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lydia's victory run</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12264a">
+<meta property="og:title" content="Lydia, this one is for you">
+<meta property="og:image" content="https://nassim-l.github.io/lydia/preview.png">
+<meta property="og:url" content="https://nassim-l.github.io/lydia/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Open it on your phone and swipe.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f5fa8'/%3E%3Ccircle cx='24' cy='44' r='11' fill='%236b3f22'/%3E%3Ccircle cx='76' cy='44' r='11' fill='%236b3f22'/%3E%3Ccircle cx='24' cy='45' r='6' fill='%23b98253'/%3E%3Ccircle cx='76' cy='45' r='6' fill='%23b98253'/%3E%3Cellipse cx='50' cy='57' rx='29' ry='27' fill='%2384502c'/%3E%3Cellipse cx='50' cy='68' rx='18' ry='14' fill='%23d9ab78'/%3E%3Cellipse cx='50' cy='60' rx='6.5' ry='4.6' fill='%2323130c'/%3E%3Cpath d='M50 64v6q-5 5-10 1M50 70q5 5 10 1' fill='none' stroke='%2323130c' stroke-width='2' stroke-linecap='round'/%3E%3Cg class='eyes'%3E%3Ccircle cx='38' cy='50' r='3.6' fill='%231a0e08'/%3E%3Ccircle cx='62' cy='50' r='3.6' fill='%231a0e08'/%3E%3Ccircle cx='39.2' cy='48.8' r='1.2' fill='%23fff'/%3E%3Ccircle cx='63.2' cy='48.8' r='1.2' fill='%23fff'/%3E%3C/g%3E%3Cpath d='M27 33Q26 7 45 11q8-7 16 0 14 0 12 22z' fill='%23d3222f'/%3E%3Cpath d='M27 29q23 8 46 0v5q-23 8-46 0z' fill='%238d1220'/%3E%3Cpath d='M9 37q12-9 41-9t41 9q-10 9-41 7T9 37z' fill='%23e8323f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#12264a;--ink:#1b2140;--hot:#ff5a4e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night)}
+body{font:500 18px/1.45 Figtree,system-ui,sans-serif;color:#fff;display:grid;place-items:center}
+#app{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
+.preview #app{width:390px;height:min(844px,100vh);border-radius:28px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+
+#track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0}
+#track::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:max(9vh,calc(env(safe-area-inset-top) + 28px)) 26px 0}
+.day{color:var(--ink)}
+h1,h2{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:min(38vw,168px,22vh);letter-spacing:-.01em;margin-left:-.03em}
+.preview h1{font-size:min(148px,22vh)}
+h2{font-size:min(54px,8vh)}
+p{margin:14px 0 0;max-width:19em;text-wrap:pretty}
+.pace{font-size:min(170px,23vh);font-variant-numeric:tabular-nums;line-height:.85}
+.pace+b{font-size:22px}
+
+/* each slide's words arrive with the runner */
+.in>*{opacity:0;transform:translateY(26px);transition:opacity .35s,transform .35s}
+.on .in>*{opacity:1;transform:none;transition:opacity .6s,transform .8s cubic-bezier(.2,1.3,.4,1);transition-delay:calc(var(--i,0)*.13s + .08s)}
+.in>:nth-child(2){--i:1}.in>:nth-child(3){--i:2}.in>:nth-child(4){--i:3}
+h1 span{display:inline-block;animation:drop .9s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--n)*.12s + .3s)}
+@keyframes drop{from{transform:translateY(-120%) rotate(-14deg);opacity:0}}
+
+#medal{display:block;border:0;background:none;padding:0;margin:0 auto;cursor:pointer;perspective:700px;touch-action:manipulation}
+#medal svg{display:block;height:min(25vh,230px);width:auto;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate;overflow:visible}
+#medal .disc{transition:transform 1.5s cubic-bezier(.2,.8,.3,1);transform-box:fill-box;transform-origin:center}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.big{font-size:20px;font-weight:700;line-height:1.35}
+@media(max-height:680px){#last .big{font-size:18px}}
+#medal{position:relative}
+.hint{position:absolute;left:50%;top:74%;margin-left:min(7vh,66px);display:flex;align-items:center;gap:13px;font:700 17px/1 Figtree,system-ui,sans-serif;color:#1b2140;white-space:nowrap;animation:poke 1.1s ease-in-out infinite alternate;pointer-events:none}
+#medal .hint svg{width:30px;height:36px;animation:none;transform:rotate(-28deg)}
+@keyframes poke{from{transform:translate(10px,8px)}to{transform:translate(-6px,-4px)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.95);opacity:.95}to{transform:scale(1.4);opacity:0}}
+.done .hint,.done .ring{display:none}
+#idea{font-size:min(38px,6vh);line-height:1.08;background:#fff;color:#1b2140;border-radius:24px;padding:18px 20px 20px;position:relative}
+#idea{display:flex;align-items:center}#rest{visibility:hidden}
+.dots b{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:#e8323f;margin-left:.13em;animation:dot 1s ease-in-out infinite alternate}
+.dots b:nth-child(2){animation-delay:.25s}.dots b:nth-child(3){animation-delay:.5s}
+@keyframes dot{from{opacity:.2}to{opacity:1;transform:translateY(-.14em)}}
+#idea::after{content:"";position:absolute;left:62%;bottom:-16px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:9px 13px 0 -3px #fff}
+.bear{display:block;height:min(29vh,250px);margin:28px 0 0 auto;overflow:visible}
+.eyes{animation:look 4.5s ease-in-out infinite}
+@keyframes look{0%,20%{transform:translate(0,0)}30%,50%{transform:translate(-2.5px,-2.5px)}60%,85%{transform:translate(3px,-2.5px)}}
+.brow{animation:brow 2.2s ease-in-out infinite alternate}@keyframes brow{to{transform:translateY(-3px)}}
+.paw{animation:paw .7s ease-in-out infinite alternate}@keyframes paw{to{transform:translateY(-2.5px)}}
+#sky{height:22vh}#end p{font-size:min(26px,3.7vh);font-weight:700;line-height:1.25;max-width:13em}
+#last{text-align:center;padding-top:0}
+#last p{margin:8px auto 0}
+#last h2{margin-top:12px}
+
+nav{position:absolute;left:26px;right:26px;bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));display:flex;align-items:center;gap:18px}
+#bar{flex:1;height:6px;border-radius:3px;background:#ffffff40;overflow:hidden}
+#bar i{display:block;height:100%;border-radius:3px;background:#fff;transform-origin:0 0;transform:scaleX(0)}
+#go{font:700 18px/1 Figtree,system-ui,sans-serif;color:#fff;background:var(--hot);color:#2a0b12;border:0;border-radius:27px;height:54px;padding:0 28px;cursor:pointer;touch-action:manipulation}
+#go:active{transform:scale(.95)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+#gate{display:none;max-width:24em;padding:32px;text-align:center}
+#gate h2{margin-bottom:6px}
+#gate p{margin-inline:auto}
+.gated #app{display:none}.gated #gate{display:block}
+.calm *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<main id="app">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div id="track" tabindex="0" aria-label="Lydia's race, swipe to move forward">
+    <section class="on"><div class="in">
+      <h1 aria-label="Lydia"><span style="--n:0">L</span><span style="--n:1">y</span><span style="--n:2">d</span><span style="--n:3">i</span><span style="--n:4">a</span></h1>
+      <p style="font-size:min(25px,3.7vh);line-height:1.3;font-weight:700">Many people ran today. This page was made for only one of them.</p>
+    </div></section>
+    <section><div class="in"><h2>The first climb</h2><p>Most people run to be seen. You just run, and that is exactly why people look.</p></div></section>
+    <section><div class="in"><h2>The second climb</h2><p>There is something in you that never asks for permission. I noticed it before you did.</p></div></section>
+    <section><div class="in"><h2>The third climb</h2><p>Everyone here had a reason to stop. You have something rarer, and you never talk about it.</p></div></section>
+    <section class="day"><div class="in"><h2>The fourth climb</h2><p>Legs can be trained. What you carried up this hill can't be taught, and it can't be copied.</p></div></section>
+    <section class="day"><div class="in"><h2 style="font-size:min(84px,12vh)">You won, Lydia!</h2><p>The medal only knows that you were fast. It has no idea who is wearing it.</p></div></section>
+    <section class="day"><div class="in"><h2 class="pace" id="pace">5:20</h2><b>minutes per kilometre</b><p class="big">Four climbs, and you were still this fast. Imagine you on a flat road.</p></div></section>
+    <section class="day" id="last"><div class="in">
+      <button id="medal" aria-label="Turn your medal over">
+        <svg viewBox="0 0 200 270">
+          <path d="M52 0h44l26 128-34 10z" fill="#c8323f"/><path d="M148 0h-44L78 128l34 10z" fill="#ff5a4e"/>
+          <path d="M118 0h14L96 133l-9-3z" fill="#fff" opacity=".85"/>
+          <g class="disc" id="disc">
+            <circle cx="100" cy="192" r="74" fill="#c77c10"/><circle cx="100" cy="189" r="72" fill="#ffc933"/>
+            <circle cx="100" cy="189" r="60" fill="#f2ac1d"/>
+            <path d="M70 210q22-28 27-48l3-29 1 78h-4q-1-22-5-32-4 18-12 31z" fill="#ffe48a"/>
+            <path d="M130 210q-22-28-27-48l-3-29-1 78h4q1-22 5-32 4 18 12 31z" fill="#c87d0c"/>
+            <text id="word" x="100" y="236" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,Impact,sans-serif" font-weight="800" font-size="34" fill="#5c3205">Lydia</text>
+            <circle class="ring" cx="100" cy="189" r="76" fill="none" stroke="#fff" stroke-width="5"/>
+          </g>
+        </svg>
+        <span class="hint"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M13 4a4 4 0 0 1 8 0v15l12 3q5 1 4 7l-2 11q-1 6-7 6H18q-4 0-6-4L4 30q-2-4 1-5t5 2l3 3z" fill="#fff" stroke="#1b2140" stroke-width="2.5" stroke-linejoin="round"/></svg>Tap me</span>
+      </button>
+      <h2 style="font-size:min(41px,6vh,10.6vw);line-height:1.02">Everyone saw the medal.<br>I saw you.</h2>
+      <p class="big">Most people pass through a life. You leave a mark on it, and you don't even know.</p><p><b>Your best friend, Paddington</b></p>
+    </div></section>
+    <section id="owe"><div class="in">
+      <h2 id="idea" aria-label="You deserve something in exchange for your energy. I will discuss that with Nassim."><span><span id="said"></span><span id="rest">You deserve something in exchange for your energy</span><i class="dots"><b></b><b></b><b></b></i></span></h2>
+      <svg class="bear" viewBox="0 0 100 112" role="img" aria-label="A little bear in a red hat, thinking hard">
+        <path d="M14 112q0-34 36-34t36 34z" fill="#2f5fa8"/><path d="M47 84h6v28h-6z" fill="#234a86"/><path d="M42 94h16M42 104h16" stroke="#e9d3a4" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="44" r="11" fill="#6b3f22"/><circle cx="76" cy="44" r="11" fill="#6b3f22"/><circle cx="24" cy="45" r="6" fill="#b98253"/><circle cx="76" cy="45" r="6" fill="#b98253"/><ellipse cx="50" cy="57" rx="29" ry="27" fill="#84502c"/><ellipse cx="50" cy="68" rx="18" ry="14" fill="#d9ab78"/><ellipse cx="50" cy="60" rx="6.5" ry="4.6" fill="#23130c"/><path d="M50 64v6q-5 5-10 1M50 70q5 5 10 1" fill="none" stroke="#23130c" stroke-width="2" stroke-linecap="round"/>
+        <g class="brow" stroke="#3c2110" stroke-width="3" stroke-linecap="round"><path d="M33 44l9-2"/><path d="M58 41l9 1"/></g>
+        <g class="eyes"><circle cx="38" cy="50" r="3.6" fill="#1a0e08"/><circle cx="62" cy="50" r="3.6" fill="#1a0e08"/><circle cx="39.2" cy="48.8" r="1.2" fill="#fff"/><circle cx="63.2" cy="48.8" r="1.2" fill="#fff"/></g> <path d="M27 33Q26 7 45 11q8-7 16 0 14 0 12 22z" fill="#d3222f"/><path d="M27 29q23 8 46 0v5q-23 8-46 0z" fill="#8d1220"/><path d="M9 37q12-9 41-9t41 9q-10 9-41 7T9 37z" fill="#e8323f"/>
+        <g class="paw"><path d="M84 112Q88 92 70 80l-8 7q10 8 8 25z" fill="#3a6fbd"/><ellipse cx="65" cy="81" rx="8" ry="6.5" fill="#6b3f22"/></g>
+      </svg>
+    </div></section>
+    <section id="end"><div class="in">
+      <h2 id="sky" aria-label="Lydia"></h2>
+      <p style="--i:30">The sky has millions of stars.</p>
+      <p style="--i:50">The world has only one Lydia.</p>
+      <p style="--i:70">Never forget how rare you are.</p>
+    </div></section>
+  </div>
+  <nav><div id="bar"><i id="fill"></i></div><button id="go">Start</button></nav>
+</main>
+<div id="gate"><h2 id="gt"></h2><p id="gp"></p></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), app=$('app'), track=$('track'), cv=$('c'), g=cv.getContext('2d');
+const slides=[...document.querySelectorAll('section')], LAST=slides.length-1;
+const local=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const MEDAL=7,OWE=8;
+const calm=!local&&matchMedia('(prefers-reduced-motion:reduce)').matches; /* local tests always show the full animation */
+document.body.classList.toggle('calm',calm);
+let saying=0,endAt=0,letters=[],turns=0,W=0,H=0,p=0,old=0,speed=0,phase=0,now=0,cur=-1,run=0,bits=[];
+
+/* ---------- phone only (a computer gets a phone-size preview when testing locally) ---------- */
+function gate(){
+  const w=innerWidth,h=innerHeight,phone=matchMedia('(pointer:coarse)').matches&&Math.min(w,h)<=600;
+  const wide=phone&&w>h, block=wide||(!phone&&!local);
+  document.body.classList.toggle('gated',block);
+  document.body.classList.toggle('preview',!phone&&local&&w>500);
+  $('gt').textContent=wide?'Turn your phone upright':'Open this on your phone';
+  $('gp').textContent=wide?'This run only works standing tall.':'This surprise was made to be held in your hand. Send yourself the link and open it there.';
+}
+function size(){
+  gate();
+  const was=W, keep=Math.max(0,cur), d=Math.min(devicePixelRatio||1,2);
+  W=app.clientWidth;H=app.clientHeight;if(!W)return;
+  cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+  if(was!==W)track.scrollLeft=keep*W; /* a phone address bar only changes the height: do not move her */
+}
+
+/* ---------- colour of the day: night to full morning, one entry per slide ---------- */
+const DAY={
+  top:['#12264a','#1f3a72','#37478c','#4a4f98','#ffa58a','#ffc163','#86d3ee','#58c3e9','#2d2e73','#0a1233'],
+  low:['#3a5c93','#7a6bab','#d67c98','#f5937f','#ffdc9c','#ffeeb5','#e3f6f4','#d3f1fa','#e88ba0','#433f80'],
+  far:['#2c4879','#4f5596','#8a639d','#b4708f','#e88f86','#f2a578','#8fbcd6','#83b9da','#7a5a97','#333d74'],
+  sea:['#1b3a68','#34488a','#5a5796','#8a5f92','#d98a8c','#e8a07e','#3f9fc6','#2d93c4','#6a5a9c','#1d2d66'],
+  wall:['#6d86b5','#8f90c4','#c39bb8','#e5a9a4','#ffd2b4','#ffe3bd','#f8fbfb','#ffffff','#e0b4c4','#7182b8'],
+  mid:['#1d3560','#30407a','#4d467f','#6a4a7c','#a8587a','#c06a6c','#4f8fae','#4189ae','#4d467f','#26305f'],
+  pine:['#0e2039','#152a4a','#20305a','#2c325c','#4a3560','#5a3f5c','#1f5c5c','#1b5f5c','#20305a','#0c1836'],
+  soil:['#0c1a30','#12233f','#1d284c','#28294d','#3c2a4c','#4a2f47','#1d4a4c','#1a4c4c','#1d284c','#0a1330'],
+  path:['#6c86b4','#8f8cc0','#e29bab','#ffb19a','#ffd3a0','#ffe5a6','#f2e3b4','#f5e7b8','#f0a8b4','#8d92c9']};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+for(const k in DAY)DAY[k]=DAY[k].map(rgb);
+const hue=(k,d=0)=>{const i=Math.min(LAST-1,Math.max(0,Math.floor(p))),f=Math.min(1,Math.max(0,p-i));
+  return'rgb('+DAY[k][i].map((a,j)=>Math.max(0,Math.min(255,Math.round(a+(DAY[k][i+1][j]-a)*f+d))))+')'};
+const rnd=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+
+/* ---------- the trail: four climbs, one under each climb slide ---------- */
+const ME=.36, UP=[.11,.13,.145,.18];
+const ty=x=>{let y=.8;for(let i=0;i<4;i++){const d=(x-(i+1+ME))/.22;y-=UP[i]*Math.exp(-d*d)}return H*y};
+
+function poly(pts,fill){g.fillStyle=fill;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill()}
+function peaks(key,rate,base,hgt,gap,seed){
+  const off=p*W*rate, first=Math.floor(off/gap)-1;
+  for(let i=first;i<first+W/gap+4;i++){
+    const r=rnd(i+seed),x=i*gap-off+r*gap*.4,h=hgt*(.6+r*.5),w=gap*.95,y=base*H,t=y-h;
+    poly([[x-w,y+4],[x,t],[x+w,y+4]],hue(key));
+    poly([[x,t],[x+w,y+4],[x+w*.12,y+4],[x-w*.08,t+h*.55],[x+w*.1,t+h*.3]],hue(key,24));
+    poly([[x,t],[x+w*.24,t+h*.24],[x+w*.12,t+h*.2],[x+w*.03,t+h*.29],[x-w*.08,t+h*.19],[x-w*.2,t+h*.2]],hue(key,62));
+  }
+  g.fillStyle=hue(key);g.fillRect(0,base*H,W,H);
+}
+/* ---------- Algiers: white city on the bay ---------- */
+function shape(x,y,h,fill,d){g.save();g.translate(x,y);g.scale(h,h);g.fillStyle=fill;g.fill(new Path2D(d));g.restore()}
+const lamp=()=>p<3.4||p>7.6?'#ffd98a':'#5d7fa3';
+function house(x,y,w,h,k){
+  g.fillStyle=hue('wall',-14-k%3*9);g.fillRect(x,y-h,w,h+2);
+  g.fillStyle=hue('wall',-52);g.fillRect(x+w*.74,y-h,w*.26,h+2);
+  g.fillStyle=hue('wall',6);g.fillRect(x-1,y-h-2,w+2,3);
+  g.fillStyle=lamp();for(let j=0;j<h/17-.6;j++)if((j+k)%3)g.fillRect(x+w*(.18+(j%2)*.26),y-h+8+j*17,w*.13,7);
+}
+function casbah(off){
+  for(let row=2;row>=0;row--)for(let k=0;k<72;k++){
+    const m=k*.06-.1+row*.02,x=(m-off)*W;if(x<-40||x>W+10)continue;
+    const hill=Math.exp(-(((m-.62)/.3)**2))+.75*Math.exp(-(((m-2.95)/.3)**2)),n=k+row*70;
+    if(row>0&&hill<.12)continue;
+    house(x,H*(.81-row*.042*hill),W*(.062+rnd(n)*.03),H*(.032+rnd(n+9)*.03+row*.012*hill),n)}
+}
+function maqam(x,y,h){ /* Maqam Echahid: three palm leaves of concrete */
+  shape(x,y,h,hue('wall',-70),'M-.05 0Q-.02-.4 0-.97Q.02-.4 .05 0Z');
+  shape(x,y,h,hue('wall',-95),'M-.075-.4h.15v-.07q-.075-.07-.15 0z');
+  shape(x,y,h,hue('wall',-8),'M-.27 0Q-.08-.28-.05-.56Q-.04-.8 0-1L.002-.6Q-.03-.28-.17 0Z');
+  shape(x,y,h,hue('wall',-42),'M.27 0Q.08-.28 .05-.56Q.04-.8 0-1L-.002-.6Q.03-.28 .17 0Z');
+  shape(x,y,h,hue('wall',-30),'M-.33 0h.66v.04h-.66z');
+}
+function mosque(x,y,h){ /* Djamaa El Djazair: the tallest minaret in the world */
+  shape(x,y,h,hue('wall',-34),'M.08 0v-.2h.5v.2z');shape(x,y,h,hue('wall',-14),'M.18-.2q0-.17 .15-.2q.15 .03 .15 .2z');shape(x,y,h,hue('wall',-46),'M.34-.4q.14 .04 .14 .2h-.08q0-.12-.06-.2z');
+  shape(x,y,h,hue('wall',-4),'M-.06 0v-.82h.12v.82z');shape(x,y,h,hue('wall',-44),'M.025 0v-.82h.035v.82z');
+  shape(x,y,h,lamp(),'M-.052-.82h.104v-.12h-.104z');shape(x,y,h,hue('wall',-10),'M-.06-.94h.12v-.02l-.055-.02-.005-.05-.005 .05-.055 .02z');
+  g.fillStyle=hue('wall',-40);for(let k=1;k<6;k++)g.fillRect(x-h*.06,y-h*.82*k/6,h*.085,1.5);
+  g.fillStyle=lamp();for(let k=0;k<6;k++)g.fillRect(x+h*(.13+k*.07),y-h*.13,h*.028,h*.09);
+}
+function basilica(x,y,h){ /* Notre-Dame d'Afrique on its hill */
+  shape(x,y,h,hue('wall',-12),'M-.4 0v-.36h.8v.36z');shape(x,y,h,hue('wall',-46),'M.2 0v-.36h.2v.36z');
+  shape(x,y,h,hue('wall',-4),'M-.2-.36v-.18h.4v.18z');shape(x,y,h,hue('sea',26),'M-.21-.54q.01-.3 .21-.37q.2 .07 .21 .37z');shape(x,y,h,hue('sea',-8),'M0-.91q.2 .07 .21 .37h-.11q0-.22-.1-.37z');
+  shape(x,y,h,hue('wall',4),'M-.012-.89h.024v-.11h-.024z');
+  for(const d of[-.33,.33])shape(x+d*h,y,h,hue('sea',20),'M-.07-.36q0-.13 .07-.16q.07 .03 .07 .16z');
+  g.fillStyle=lamp();for(let k=0;k<4;k++)g.fillRect(x+h*(-.32+k*.14),y-h*.24,h*.05,h*.13);
+}
+function poste(x,y,h){ /* the Grande Poste */
+  shape(x,y,h,hue('wall',-10),'M-.6 0v-.62h1.2v.62z');shape(x,y,h,hue('wall',-34),'M.36 0v-.74h.24v.74z');shape(x,y,h,hue('wall',-2),'M-.6 0v-.74h.24v.74z');
+  for(const d of[-.48,.48])shape(x+d*h,y,h,hue('wall',-24),'M-.11-.74q0-.17 .11-.22q.11 .05 .11 .22z');
+  for(const d of[-.24,0,.24])shape(x+d*h,y,h,lamp(),'M-.08 0v-.28q-.03-.13 .08-.2q.11 .07 .08 .2v.28z');
+}
+function flag(x,y,w,q){ /* Algerian flag, top left corner at x,y */
+  const h=w*.66,half=(a,b,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x+a,y+(a?q:0));g.lineTo(x+b,y+(b===w?-q*.4:q));g.lineTo(x+b,y+h+(b===w?-q*.4:q));g.lineTo(x+a,y+h+(a?q:0));g.fill()};
+  half(0,w/2,'#0b7a3e');half(w/2,w,'#ffffff');
+  const cx=x+w/2,cy=y+h/2+q,R=h*.27;g.fillStyle='#d21034';
+  g.beginPath();g.arc(cx,cy,R,.62,Math.PI*2-.62);g.arc(cx+R*.28,cy,R*.78,Math.PI*2-.78,.78,true);g.fill();
+  g.beginPath();for(let k=0;k<10;k++){const a=Math.PI+k*Math.PI/5,z=R*(k%2?.2:.5);g.lineTo(cx+R*.42+Math.cos(a)*z,cy+Math.sin(a)*z)}g.fill();
+}
+function palm(x,y,h){
+  g.lineCap='round';g.strokeStyle=hue('pine',16);g.lineWidth=h*.06;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+h*.1,y-h*.5,x+h*.04,y-h*.86);g.stroke();
+  const tx=x+h*.04,t=y-h*.86;
+  for(let k=0;k<7;k++){const a=-Math.PI*(k/6)+.0,ex=tx+Math.cos(a)*h*.36,ey=t+h*.15+Math.sin(a)*h*.3;
+    g.fillStyle=hue('pine',k>3?0:18);g.beginPath();g.moveTo(tx,t);g.quadraticCurveTo((tx+ex)/2,Math.min(t,ey)-h*.15,ex,ey);g.quadraticCurveTo((tx+ex)/2,Math.min(t,ey)-h*.03,tx,t+h*.04);g.fill()}
+}
+function pine(x,y,h){
+  for(let k=0;k<3;k++){const t=y-h+k*h*.24,w=h*(.17+k*.075),b=t+h*.44;
+    poly([[x,t],[x+w,b],[x-w,b]],hue('pine'));poly([[x,t],[x+w,b],[x+w*.2,b]],hue('pine',20))}
+}
+function limb(x,y,a,b,l1,l2,w,c){
+  const kx=x+Math.sin(a)*l1,ky=y+Math.cos(a)*l1,ex=kx+Math.sin(b)*l2,ey=ky+Math.cos(b)*l2;
+  g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(kx,ky);g.lineTo(ex,ey);g.stroke();return[ex,ey];
+}
+const SWOOSH=new Path2D('M-2.6 .3Q-3.4 2.9-.2 2.4L8.6-.5L.2 1.2Q-2 1.5-1.2-.9Q-2.2-.4-2.6 .3Z');
+function runner(x,y,win){ /* Lydia: all in black, white shoes, long ponytail, a quiet smile */
+  const amp=.35+.65*Math.min(1,speed*1.6),s=H/780*1.04,skin='#f8d0b5',shade='#dca68a',hair='#2b1714',top='#20202b';
+  const hop=Math.abs(Math.sin(phase))*5*amp+(calm?0:win*Math.abs(Math.sin(now*5))*12);
+  g.save();g.translate(x,y-hop);g.scale(s,s);g.lineCap=g.lineJoin='round';
+  const slope=(ty(p+ME+.02)-ty(p+ME-.02))/(W*.04);g.rotate(Math.max(-.15,Math.min(.15,slope*.14)));
+  const leg=(f,c,d)=>{const a=(Math.sin(f)*.85+.15)*amp,k=(.2+1.35*Math.max(0,Math.cos(f-.2)))*amp,q=a-k;
+    const kx=Math.sin(a)*23,ky=-46+Math.cos(a)*23;limb(0,-46,a,a,12,11,8.5,c);const e=limb(kx,ky,q,q,11,11,6.2,c);
+    g.save();g.translate(e[0],e[1]);g.rotate(-q*.8);g.scale(1.2,1.2);g.fillStyle=d;g.beginPath();g.moveTo(-4.5,-3);g.lineTo(2.5,-3.5);g.quadraticCurveTo(5,0,10,.6);g.quadraticCurveTo(12.5,2,11.5,4);g.lineTo(-5,4);g.closePath();g.fill();g.fillStyle='#b9c0cf';g.fillRect(-5,3,16.5,1.6);g.fillStyle='#0b0b10';g.fill(SWOOSH);g.restore()};
+  const arm=(f,c,up)=>{const a=-Math.sin(f)*.9*amp,m=(u,v)=>u+(v-u)*win;return limb(6,-73,m(a,up+Math.sin(now*6)*.08),m(a+1.5,up*1.1+Math.sin(now*6)*.1),14,14,5,c)};
+  /* ponytail: hangs when she is easy, flies when she runs */
+  const fly=Math.min(1,speed*1.3),wv=Math.sin(phase*1.0)*(3+fly*3),bx=4,by=-101,ex=-15-fly*27,ey=-58-fly*30+wv;
+  g.fillStyle=hair;g.beginPath();g.moveTo(bx+2,by-3);g.bezierCurveTo(-12,by-10,-20-fly*8,-84-fly*12+wv,ex,ey);g.bezierCurveTo(-9-fly*14,-70-fly*16-wv*.5,-5,-84,bx+2,by+5);g.fill();
+  g.strokeStyle='#5a322a';g.lineWidth=1.3;g.beginPath();g.moveTo(bx-3,by-1);g.bezierCurveTo(-10,by-3,-15-fly*8,-82-fly*12+wv,ex+3,ey-5);g.stroke();
+  arm(phase+Math.PI,shade,-2.45);
+  leg(phase+Math.PI,'#07070b','#d5dbe8');leg(phase,'#17171f','#ffffff');
+  /* neck, then body */
+  g.strokeStyle=shade;g.lineWidth=5.5;g.beginPath();g.moveTo(8,-76);g.lineTo(11,-86);g.stroke();
+  g.fillStyle='#17171f';g.beginPath();g.ellipse(0,-47,7.6,6,0,0,7);g.fill();
+  g.fillStyle=top;g.beginPath();g.moveTo(1,-78);g.quadraticCurveTo(7,-81,12,-77);g.quadraticCurveTo(17.5,-70,13,-64);g.quadraticCurveTo(8.5,-58,8,-49);g.lineTo(-7.5,-49);g.quadraticCurveTo(-5.5,-59,-4,-65);g.quadraticCurveTo(-4,-74,1,-78);g.fill();
+  g.fillStyle='#111118';g.beginPath();g.moveTo(1,-78);g.quadraticCurveTo(-4,-74,-4,-65);g.quadraticCurveTo(-5.5,-59,-7.5,-49);g.lineTo(-2.5,-49);g.quadraticCurveTo(0,-62,1,-78);g.fill();
+  /* bear badge on her top */
+  g.fillStyle='#8a5530';g.beginPath();g.arc(8,-67,3.3,0,7);g.fill();g.beginPath();g.arc(5,-69,1.4,0,7);g.arc(11,-69,1.4,0,7);g.fill();
+  g.fillStyle='#e0b482';g.beginPath();g.ellipse(8,-65.6,2,1.5,0,0,7);g.fill();g.fillStyle='#1a0e08';g.beginPath();g.arc(8,-66.4,.7,0,7);g.arc(6.7,-67.6,.45,0,7);g.arc(9.3,-67.6,.45,0,7);g.fill();
+  g.fillStyle='#e8323f';g.beginPath();g.ellipse(8,-69.6,4.6,1.1,0,0,7);g.fill();g.beginPath();g.arc(8,-69.8,2.6,Math.PI,0);g.fill();
+  /* head */
+  g.fillStyle=skin;g.beginPath();g.ellipse(14,-95,10.4,11.2,.08,0,7);g.fill();
+  g.beginPath();g.moveTo(23.6,-97);g.quadraticCurveTo(27,-93.5,23.4,-92.5);g.fill();
+  g.fillStyle=hair;g.beginPath();g.moveTo(23.5,-101);g.quadraticCurveTo(20,-109,11.5,-108);g.quadraticCurveTo(1,-106,2.5,-93);g.quadraticCurveTo(3.5,-88,6.5,-87);g.quadraticCurveTo(8.5,-92,8.5,-96);g.quadraticCurveTo(16,-98,23.5,-101);g.fill();
+  g.fillStyle=shade;g.beginPath();g.arc(8.4,-93.5,2,0,7);g.fill();g.fillStyle='#ffc933';g.beginPath();g.arc(8.2,-90.6,1.1,0,7);g.fill();
+  /* smiling eyes, brow, cheek, smile */
+  g.fillStyle=hair;g.beginPath();g.ellipse(19,-94.8,1.25,1.7,0,0,7);g.fill();
+  g.strokeStyle=hair;g.lineWidth=1.1;g.beginPath();g.moveTo(16.4,-95.6);g.quadraticCurveTo(18.6,-97.6,21,-96.2);g.stroke();
+  g.lineWidth=1;g.beginPath();g.moveTo(16,-99);g.quadraticCurveTo(18.6,-100.4,21.2,-99.4);g.stroke();
+  g.strokeStyle='#a5483f';g.lineWidth=1.2;g.beginPath();g.moveTo(17.8,-88.9);g.quadraticCurveTo(20.2,-87.4,22.6,-89.4);g.stroke();
+  arm(phase,skin,2.5);
+  g.restore();
+}
+function burst(x,y,n){
+  if(calm)return;const c=['#d21034','#ffc933','#ffffff','#0b8a46','#ff5a4e'];
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=240+Math.random()*560;
+    bits.push({x,y,vx:Math.cos(a)*v*.8,vy:Math.sin(a)*v,r:Math.random()*6,w:5+Math.random()*7,c:c[i%5],t:0,life:2.6+Math.random()*1.6})}
+}
+function frame(ms){
+  requestAnimationFrame(frame);
+  const t=ms/1000,dt=Math.min(.05,t-now||.016);now=t;
+  if(!W||document.body.classList.contains('gated'))return;
+  p=Math.max(0,Math.min(LAST,track.scrollLeft/W));
+  const v=Math.abs(p-old)/dt;speed+=(v-speed)*.2;
+  phase+=Math.abs(p-old)*W/17+(calm?0:dt*4.5);
+  const moving=p>old+.0005;old=p;
+  const i=Math.round(p);
+  if(i!==cur){const was=cur;cur=i;slides.forEach((s,n)=>s.classList.toggle('on',n===i));
+    $('go').textContent=i===0?'Start':i===MEDAL?'Turn it over':i===LAST?'Run it again':'Next';
+    if(i===5&&was<5){burst(W*ME,H*.6,130);try{navigator.vibrate&&navigator.vibrate([60,50,160])}catch(e){}}
+    if(i===6)count();
+    if(i===MEDAL){if(turns%2)turns++;$('word').textContent='Lydia';$('medal').classList.remove('done');burst(W/2,H*.3,70)}
+    if(i===OWE)think();else clearInterval(saying);
+    if(i===LAST){endAt=now;starName()}}
+  $('fill').style.transform='scaleX('+p/LAST+')';
+
+  /* sky */
+  let s=g.createLinearGradient(0,0,0,H*.75);s.addColorStop(0,hue('top'));s.addColorStop(1,hue('low'));g.fillStyle=s;g.fillRect(0,0,W,H);
+  const star=Math.min(1,Math.max(0,1-p/2.6,p-7));
+  if(star)for(let k=0;k<46;k++){g.globalAlpha=star*(.35+.65*Math.abs(Math.sin(now*.8+k)));g.fillStyle='#fff';g.beginPath();g.arc(rnd(k)*W,rnd(k+90)*H*.55,.7+rnd(k+40)*1.2,0,7);g.fill()}
+  g.globalAlpha=1;
+  const sy=H*(.78-Math.min(p,6)*.066+Math.max(0,p-7)*.33),sx=W*.78;
+  /* the moon sets over the mountains while the sun comes up */
+  const night=Math.max(0,Math.min(1,(2.7-p)/1.1)),my=Math.max(H*.43,326)+p*H*.04,mx=W*(.8-p*.1),R=Math.min(W*.085,34);
+  if(night){for(const[k,a]of[[3.1,.05],[2.2,.08],[1.5,.13]]){g.globalAlpha=a*night;g.fillStyle='#dfe9ff';g.beginPath();g.arc(mx,my,R*(k+(calm?0:Math.sin(now*1.1)*.14)),0,7);g.fill()}
+    g.globalAlpha=night;g.fillStyle='#f3f5ff';g.beginPath();g.arc(mx,my,R,0,7);g.fill();
+    g.fillStyle='#ccd6ee';for(const[a,b,c]of[[-.35,-.25,.24],[.3,.15,.3],[-.2,.45,.15],[.2,-.5,.13]]){g.beginPath();g.arc(mx+a*R,my+b*R,c*R,0,7);g.fill()}
+    g.globalAlpha=1}
+  /* golden hour: turning rays and a warm glow, strongest from the last climb to the finish */
+  const gold=Math.exp(-(((p-4.5)/1.15)**2));
+  if(gold>.02){const c=g.createRadialGradient(sx,sy,0,sx,sy,H*.6);c.addColorStop(0,'rgba(255,226,130,'+.75*gold+')');c.addColorStop(1,'rgba(255,170,80,0)');g.fillStyle=c;g.fillRect(0,0,W,H);
+    g.fillStyle='#fff6cf';g.globalAlpha=.17*gold;g.beginPath();for(let k=0;k<14;k++){const a=k*Math.PI/7+(calm?0:now*.07),w=.07+.035*(calm?0:Math.sin(now*.9+k*2));g.moveTo(sx,sy);g.lineTo(sx+Math.cos(a-w)*H,sy+Math.sin(a-w)*H);g.lineTo(sx+Math.cos(a+w)*H,sy+Math.sin(a+w)*H)}g.fill();g.globalAlpha=1}
+  if(p>.8){g.fillStyle='#fff3c4';for(const[r,a]of[[112,.14],[78,.2],[44,1]]){g.globalAlpha=a*Math.min(1,p-.8);g.beginPath();g.arc(sx,sy,r,0,7);g.fill()}g.globalAlpha=1}
+
+  if(p>OWE)drawName();
+  /* land, far to near */
+  peaks('far',.12,.66,H*.2,W*.42,3);
+  g.fillStyle=hue('sea');g.fillRect(0,H*.655,W,H*.2);
+  g.fillStyle=hue('sea',34);for(let k=0;k<16;k++){const w=14+rnd(k+60)*40;g.fillRect((rnd(k)*1.3-.15)*W+Math.sin(now*.7+k)*7,H*(.665+rnd(k+30)*.1),w,2)}
+  const shine=(x,c,a)=>{g.fillStyle=c;for(let k=0;k<11;k++){const w=(12+k*3.4)*(1+(calm?0:Math.sin(now*2.2+k*1.7)*.35));g.globalAlpha=a*(1-k/15);g.fillRect(x-w/2+(calm?0:Math.sin(now*1.3+k)*3),H*.66+k*H*.0115,w,2.6)}g.globalAlpha=1};
+  if(night)shine(mx,'#e6edff',.75*night);if(gold>.02)shine(sx,'#fff0b0',gold);
+  const C=p*.34,L=m=>(m-C)*W;
+  for(const[draw,m,h]of[[basilica,1.12,.13],[mosque,1.6,.27],[maqam,2.55,.26],[maqam,3.86,.21],[poste,3.1,.11]])if(L(m)>-W*.4&&L(m)<W*1.4&&draw!==poste)draw(L(m),H*.79,H*h);
+  casbah(C);if(L(3.1)<W*1.4)poste(L(3.1),H*.805,H*.11);
+  const X=x=>(x-p)*W;
+  for(let k=-2;k<(LAST+2)*4;k++){const x=k/4+rnd(k+7)*.16;if(X(x)>-60&&X(x)<W+60&&Math.abs(x-ME-Math.round(x-ME))>.15&&Math.abs(x-5-ME)>.27)(k%2?palm(X(x),ty(x)+8,H*(.09+rnd(k+21)*.05)):pine(X(x),ty(x)+8,H*(.04+rnd(k+21)*.03)))}
+  for(const[o,key,d]of[[0,'path',0],[11,'soil',16],[46,'soil',6],[98,'soil',-4]]){
+    g.fillStyle=hue(key,d);g.beginPath();g.moveTo(0,H);
+    for(let x=0;x<=W+6;x+=6){const wx=p+x/W;g.lineTo(x,ty(wx)+o+(o>11?Math.sin(wx*9+o)*7:0))}
+    g.lineTo(W,H);g.fill()}
+
+  /* a flag on each summit, raised when she gets there */
+  for(let k=0;k<4;k++){const x=X(k+1+ME)+W*.13,y=ty(k+1+ME+.13)+3,u=Math.max(0,Math.min(1,(p-k-.6)*2.8));
+    if(x<-60||x>W+60)continue;
+    g.strokeStyle='#fff';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x,y-84);g.stroke();
+    const f=y-34-u*42,q=calm?0:Math.sin(now*5+k)*4;
+    flag(x+1,f-6,50,q)}
+
+  /* finish arch and tape */
+  const ax=X(5+ME),ay=ty(5+ME)+3,aw=Math.min(W*.27,108),ah=H*.295;
+  if(ax>-160&&ax<W+160){g.fillStyle='#1b2140';g.fillRect(ax-aw,ay-ah,8,ah);g.fillRect(ax+aw-8,ay-ah,8,ah);
+    g.fillStyle='#ff5a4e';g.fillRect(ax-aw-6,ay-ah-10,aw*2+12,36);
+    for(let k=0;k<(aw*2+12)/8;k++)for(let r=0;r<2;r++)if((k+r)%2){g.fillStyle='#fff';g.fillRect(ax-aw-6+k*8,ay-ah+26+r*5,Math.min(8,aw*2+12-k*8),5)}
+    g.fillStyle='#2a0b12';g.font='800 27px "Big Shoulders Display","Arial Narrow",sans-serif';g.textAlign='center';g.fillText('Finish, Alger',ax,ay-ah+17)}
+
+  if(gold>.02&&!calm){g.fillStyle='#fff2b8';for(let k=0;k<26;k++){g.globalAlpha=gold*(.25+.6*Math.abs(Math.sin(now*1.2+k*2.3)));g.beginPath();g.arc(((rnd(k+11)*W+now*(5+k%5*3))%(W+20))-10,H*(.4+rnd(k+77)*.38)+Math.sin(now*.8+k)*9,1+rnd(k+5)*1.9,0,7);g.fill()}g.globalAlpha=1}
+  const away=cur===LAST&&!calm?Math.max(0,now-endAt-10.5):0,rx=W*ME+away*W*.15;
+  if(away){speed=Math.max(speed,.7);phase+=dt*7}
+  if(rx<W+80)runner(rx,ty(p+ME)+3,Math.max(0,Math.min(1,(p-4.75)*5,(7.8-p)*2)));
+  if(moving&&!calm&&Math.random()<.5)bits.push({x:W*ME-8,y:ty(p+ME),vx:-60-Math.random()*70,vy:-30-Math.random()*50,r:0,w:4+Math.random()*4,c:hue('path'),t:0,life:.5,dust:1});
+
+  bits=bits.filter(b=>(b.t+=dt)<b.life&&b.y<H+30);
+  for(const b of bits){b.vy+=(b.dust?60:560)*dt;b.vx*=.985;if(!b.dust&&b.vy>170)b.vy=170;b.x+=b.vx*dt;b.y+=b.vy*dt;
+    g.globalAlpha=Math.min(1,(b.life-b.t)*2);g.fillStyle=b.c;
+    if(b.dust){g.beginPath();g.arc(b.x,b.y,b.w/2,0,7);g.fill()}
+    else{g.save();g.translate(b.x,b.y);g.rotate(b.r+b.t*4);g.scale(1,Math.cos(b.t*9+b.r));g.fillRect(-b.w/2,-b.w/3,b.w,b.w*.66);g.restore()}}
+  g.globalAlpha=1;
+}
+
+/* ---------- controls ---------- */
+function stop(){cancelAnimationFrame(run);run=0;track.style.scrollSnapType=''}
+function go(n){
+  n=Math.max(0,Math.min(LAST,n));stop();
+  if(calm){track.scrollLeft=n*W;return}
+  const a=track.scrollLeft,b=n*W,d=Math.abs(b-a)>W*1.5?3200:1500,t0=performance.now();track.style.scrollSnapType='none';
+  const step=t=>{const f=Math.min(1,Math.max(0,(t-t0)/d)),e=f<.5?2*f*f:1-((2-2*f)**2)/2;track.scrollLeft=a+(b-a)*e;if(f<1)run=requestAnimationFrame(step);else stop()};
+  run=requestAnimationFrame(step);
+}
+let timer=0;
+function count(){
+  cancelAnimationFrame(timer);if(calm)return;const t0=performance.now();
+  const step=t=>{const f=Math.min(1,Math.max(0,(t-t0)/1500)),s=Math.round(320+(1-f)**3*160);
+    $('pace').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(f<1)timer=requestAnimationFrame(step)};
+  timer=requestAnimationFrame(step);
+}
+/* the bear says it slowly, pauses, then remembers who he has to ask */
+const SAY=['You deserve something in exchange for your energy','I will discuss that with Nassim'];
+function think(){clearInterval(saying);const box=$('idea');box.style.minHeight='';let line=0,k=0,rest=0;
+  const put=n=>{$('said').textContent=SAY[line].slice(0,n);$('rest').textContent=SAY[line].slice(n)};
+  put(0);box.style.minHeight=box.offsetHeight+'px';
+  if(calm){$('said').textContent=SAY.join('. ');$('rest').textContent='';return}
+  saying=setInterval(()=>{
+    if(k<SAY[line].length)put(++k);
+    else if(line===SAY.length-1)clearInterval(saying);
+    else if(++rest>30){line++;k=rest=0;put(0)}},70)}
+
+/* closing slide: the stars gather and write her name */
+function starName(){
+  const o=document.createElement('canvas'),w=o.width=Math.round(W),h=o.height=Math.round(H*.34),x=o.getContext('2d'),fs=Math.min(W*.42,H*.21);
+  x.font='800 '+fs+'px "Big Shoulders Display","Arial Narrow",Impact,sans-serif';x.textBaseline='alphabetic';x.fillText('Lydia',24,H*.07+fs*.88);
+  const d=x.getImageData(0,0,w,h).data,st=Math.max(5,fs/24);letters=[];
+  for(let y=0;y<h;y+=st)for(let q=0;q<w;q+=st)if(d[(Math.floor(y)*w+Math.floor(q))*4+3]>120){const n=letters.length;
+    letters.push({x:q,y,fx:rnd(n+3)*W*1.4-W*.2,fy:rnd(n+400)*H*.75-H*.1,r:1.2+rnd(n+9)*1.4,d:rnd(n+50)*1.1})}
+}
+/* a falling meteor: x,y is its head, it travels down and to the left */
+function meteor(x,y,len,w,a){
+  if(a<=0)return;const tx=x+len*.82,ty2=y-len*.57,c=g.createLinearGradient(x,y,tx,ty2);
+  c.addColorStop(0,'rgba(255,255,255,1)');c.addColorStop(.25,'rgba(255,221,150,.75)');c.addColorStop(1,'rgba(255,150,110,0)');
+  g.globalAlpha=Math.min(1,a);g.fillStyle=c;g.beginPath();g.moveTo(x-w*.4,y-w*.6);g.lineTo(tx,ty2);g.lineTo(x+w*.5,y+w*.7);g.arc(x,y,w*.8,.9,4.1);g.fill();
+  g.fillStyle='#ffe9b8';g.globalAlpha=Math.min(1,a)*.22;g.beginPath();g.arc(x,y,w*2.6,0,7);g.fill();
+  g.fillStyle='#fff';g.globalAlpha=Math.min(1,a);g.beginPath();g.arc(x,y,w*.75,0,7);g.fill();g.globalAlpha=1;
+}
+const HIT=1.3; /* seconds until the big meteor breaks into her name */
+function drawName(){
+  const t=now-endAt,a=Math.max(0,Math.min(1,(p-LAST+.6)*2.5));if(!a||cur!==LAST)return;
+  const cx=W*.46,cy=H*.17;
+  /* meteor shower behind the name, once it is written */
+  if(!calm&&t>HIT+1.5)for(let k=0;k<9;k++){const per=3.1+k*.53,q=(t+k*1.37)%per/(1.1+k%3*.25),n=Math.floor((t+k*1.37)/per)+k*17;
+    if(q<1)meteor(W*(.35+rnd(n)*.95)-q*W*.75,H*(-.04+rnd(n+5)*.3)+q*W*.52,W*(.22+rnd(n+8)*.2),1.5+rnd(n+2)*1.8,a*Math.sin(q*Math.PI)*.9)}
+  /* the big one */
+  if(!calm&&t<HIT){const q=(t/HIT)**1.6;meteor(W*1.35+(cx-W*1.35)*q,cy-W*.62*(1-q),W*.75,7,a)}
+  const fl=1-(t-HIT)/.7;
+  if(!calm&&fl>0&&fl<=1){const R=W*(.25+(1-fl)*.75),c=g.createRadialGradient(cx,cy,0,cx,cy,R);c.addColorStop(0,'rgba(255,255,255,'+fl+')');c.addColorStop(.35,'rgba(255,224,160,'+fl*.55+')');c.addColorStop(1,'rgba(255,180,120,0)');g.fillStyle=c;g.fillRect(0,0,W,H*.7)}
+  /* its pieces fly out, then settle into Lydia */
+  letters.forEach((l,n)=>{const f=calm?1:Math.max(0,Math.min(1,(t-HIT-l.d*.35)/2.1));if(!f)return;
+    const e=1-(1-f)**2.4,u=1-e,x=u*u*cx+2*u*e*l.fx+e*e*l.x,y=u*u*cy+2*u*e*l.fy+e*e*l.y;
+    g.fillStyle=n%6?'#fff':'#ffe2a0';g.globalAlpha=a*(calm?1:.74+.26*Math.sin(now*3+n));g.beginPath();g.arc(x,y,l.r,0,7);g.fill()});
+  g.globalAlpha=1;
+}
+$('medal').addEventListener('click',()=>{turns++;$('medal').classList.add('done');if(turns%2)setTimeout(()=>{if(cur===MEDAL&&!run&&turns%2)go(OWE)},3800);$('disc').style.transform='rotateY('+turns*1080+'deg)';setTimeout(()=>{$('word').textContent=turns%2?'1 of 1':'Lydia'},calm?0:350);burst(W/2,H*.32,90);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}});
+$('go').addEventListener('click',()=>{if(run)return;if(cur===MEDAL&&!(turns%2))$('medal').click();else go(cur===LAST?0:cur+1)});
+for(const e of['touchstart','wheel'])track.addEventListener(e,()=>run&&stop(),{passive:true});
+addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();if(!run)go(cur+d)}});
+addEventListener('resize',size);
+size();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
