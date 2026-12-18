@@ -77,6 +77,8 @@ nav{position:absolute;left:26px;right:26px;bottom:max(22px,calc(env(safe-area-in
 #bar{flex:1;height:6px;border-radius:3px;background:#ffffff40;overflow:hidden}
 #bar i{display:block;height:100%;border-radius:3px;background:#fff;transform-origin:0 0;transform:scaleX(0)}
 #go{font:700 18px/1 Figtree,system-ui,sans-serif;color:#fff;background:var(--hot);color:#2a0b12;border:0;border-radius:27px;height:54px;padding:0 28px;cursor:pointer;touch-action:manipulation}
+#end[hidden]{display:none}
+#go{transition:opacity .4s}#go:disabled{opacity:.35;cursor:default}
 #go:active{transform:scale(.95)}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 
@@ -130,7 +132,7 @@ nav{position:absolute;left:26px;right:26px;bottom:max(22px,calc(env(safe-area-in
         <g class="paw"><path d="M84 112Q88 92 70 80l-8 7q10 8 8 25z" fill="#3a6fbd"/><ellipse cx="65" cy="81" rx="8" ry="6.5" fill="#6b3f22"/></g>
       </svg>
     </div></section>
-    <section id="end"><div class="in">
+    <section id="end" hidden><div class="in">
       <h2 id="sky" aria-label="Lydia"></h2>
       <p style="--i:30">The sky has millions of stars.</p>
       <p style="--i:50">The world has only one Lydia.</p>
@@ -320,7 +322,9 @@ function frame(ms){
     if(i===5&&was<5){burst(W*ME,H*.6,130);try{navigator.vibrate&&navigator.vibrate([60,50,160])}catch(e){}}
     if(i===6)count();
     if(i===MEDAL){if(turns%2)turns++;$('word').textContent='Lydia';$('medal').classList.remove('done');burst(W/2,H*.3,70)}
-    if(i===OWE)think();else clearInterval(saying);
+    if(i===0)lock(true);
+    if(i===OWE){if(was<OWE)lock(true);think()}else clearInterval(saying);
+    $('go').disabled=i===OWE&&locked;
     if(i===LAST){endAt=now;starName()}}
   $('fill').style.transform='scaleX('+p/LAST+')';
 
@@ -390,7 +394,7 @@ function frame(ms){
 /* ---------- controls ---------- */
 function stop(){cancelAnimationFrame(run);run=0;track.style.scrollSnapType=''}
 function go(n){
-  n=Math.max(0,Math.min(LAST,n));stop();
+  n=Math.max(0,Math.min(locked?OWE:LAST,n));stop();
   if(calm){track.scrollLeft=n*W;return}
   const a=track.scrollLeft,b=n*W,d=Math.abs(b-a)>W*1.5?3200:1500,t0=performance.now();track.style.scrollSnapType='none';
   const step=t=>{const f=Math.min(1,Math.max(0,(t-t0)/d)),e=f<.5?2*f*f:1-((2-2*f)**2)/2;track.scrollLeft=a+(b-a)*e;if(f<1)run=requestAnimationFrame(step);else stop()};
@@ -405,13 +409,16 @@ function count(){
 }
 /* the bear says it slowly, pauses, then remembers who he has to ask */
 const SAY=['You deserve something in exchange for your energy','I will discuss that with Nassim'];
+/* the closing slide stays shut, for the button and for swipes, until the bear has finished */
+let locked=true;
+function lock(v){locked=v;$('end').hidden=v;$('go').disabled=v&&cur===OWE}
 function think(){clearInterval(saying);const box=$('idea');box.style.minHeight='';let line=0,k=0,rest=0;
   const put=n=>{$('said').textContent=SAY[line].slice(0,n);$('rest').textContent=SAY[line].slice(n)};
   put(0);box.style.minHeight=box.offsetHeight+'px';
-  if(calm){$('said').textContent=SAY.join('. ');$('rest').textContent='';return}
+  if(calm){$('said').textContent=SAY.join('. ');$('rest').textContent='';lock(false);return}
   saying=setInterval(()=>{
     if(k<SAY[line].length)put(++k);
-    else if(line===SAY.length-1)clearInterval(saying);
+    else if(line===SAY.length-1){clearInterval(saying);lock(false)}
     else if(++rest>30){line++;k=rest=0;put(0)}},70)}
 
 /* closing slide: the stars gather and write her name */
